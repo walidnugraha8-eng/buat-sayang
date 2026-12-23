@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>buat sayang yang abis capek kerja 🐟</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fcf7ee;
+      --paper: #fffdf8;
+      --paper-alt: #fef6e4;
+      --ink: #3c342f;
+      --muted: #786a62;
+      --peach: #ffcdb2;
+      --rose: #f7cad0;
+      --sage: #cdeac0;
+      --sky: #cce5f6;
+      --butter: #fff3b0;
+      --line: #e8ddd0;
+      --accent: #e57a8a;
+      --accent-dark: #c95f70;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image: radial-gradient(#dfd3c3 1.1px, transparent 1.1px);
+      background-size: 22px 22px;
+      min-height: 100vh;
+      padding: 28px 16px 64px;
+      overflow-x: hidden;
+    }
+
+    .hand {
+      font-family: 'Gaegu', cursive;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* Washi tape effect */
+    .tape {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.8deg);
+      width: 112px;
+      height: 24px;
+      background: rgba(255, 224, 181, 0.78);
+      border-left: 2px dashed rgba(210, 170, 120, 0.35);
+      border-right: 2px dashed rgba(210, 170, 120, 0.35);
+      box-shadow: 0 2px 5px rgba(60, 52, 47, 0.08);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .tape.pink {
+      background: rgba(247, 202, 208, 0.8);
+      transform: translateX(-50%) rotate(2.1deg);
+    }
+
+    .tape.sky {
+      background: rgba(204, 229, 246, 0.82);
+      transform: translateX(-50%) rotate(-1.2deg);
+    }
+
+    .tape.sage {
+      background: rgba(205, 234, 192, 0.82);
+      transform: translateX(-50%) rotate(1.6deg);
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 28px 24px;
+      margin-bottom: 26px;
+      position: relative;
+      box-shadow: 0 10px 24px rgba(80, 62, 48, 0.07);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 36px 24px 30px;
+      transform: rotate(-0.4deg);
+    }
+
+    .pill {
+      display: inline-block;
+      background: var(--butter);
+      color: var(--ink);
+      font-family: 'Gaegu', cursive;
+      font-size: 1.15rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 999px;
+      border: 1.5px dashed #d8be63;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: 'Gaegu', cursive;
+      font-size: clamp(2.15rem, 6vw, 3.1rem);
+      line-height: 1.08;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .hero p.sub {
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.65;
+      max-width: 520px;
+      margin: 0 auto 18px;
+    }
+
+    /* Animated Pastel Fish SVG */
+    .fish-stage {
+      width: 240px;
+      height: 185px;
+      margin: 6px auto 12px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .fish-svg {
+      width: 230px;
+      height: 175px;
+      animation: bob 3.2s ease-in-out infinite;
+      filter: drop-shadow(0 8px 12px rgba(60, 52, 47, 0.08));
+    }
+
+    .fish-stage:active .fish-svg {
+      transform: scale(0.95);
+    }
+
+    .tail {
+      transform-origin: 62px 98px;
+      animation: wag 1.6s ease-in-out infinite;
+    }
+
+    .fin-side {
+      transform-origin: 120px 112px;
+      animation: fin 2.2s ease-in-out infinite;
+    }
+
+    .bubble {
+      animation: floatUp 3s ease-in infinite;
+      opacity: 0;
+    }
+    .bubble.b2 {
+      animation-delay: 1s;
+    }
+    .bubble.b3 {
+      animation-delay: 2s;
+    }
+
+    .steam {
+      animation: steamRise 2.4s ease-in-out infinite;
+    }
+    .steam.s2 {
+      animation-delay: 0.8s;
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-10px) rotate(1.2deg); }
+    }
+
+    @keyframes wag {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(8deg); }
+    }
+
+    @keyframes fin {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-10deg); }
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      20% { opacity: 0.85; }
+      100% { transform: translateY(-34px) scale(1.15); opacity: 0; }
+    }
+
+    @keyframes steamRise {
+      0% { transform: translateY(0); opacity: 0; }
+      40% { opacity: 0.7; }
+      100% { transform: translateY(-14px); opacity: 0; }
+    }
+
+    .fish-hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: 'Gaegu', cursive;
+      font-size: 1.32rem;
+      font-weight: 700;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 10px 22px;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+      box-shadow: 0 4px 0 var(--ink);
+      background: var(--rose);
+      color: var(--ink);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 var(--ink);
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--ink);
+    }
+
+    .btn.sky {
+      background: var(--sky);
+    }
+
+    .btn.sage {
+      background: var(--sage);
+    }
+
+    .hug-bar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hug-count {
+      font-size: 0.92rem;
+      color: var(--muted);
+      background: var(--paper-alt);
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px dashed var(--line);
+    }
+
+    .hug-msg {
+      font-family: 'Gaegu', cursive;
+      font-size: 1.25rem;
+      color: var(--accent-dark);
+      min-height: 24px;
+    }
+
+    /* Section titles */
+    .section-title {
+      font-family: 'Gaegu', cursive;
+      font-size: 1.9rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    /* Sticky notes grid */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .note {
+      background: var(--paper-alt);
+      border: 1.5px dashed #d9c8b4;
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .note:nth-child(1) { background: #fff3b0; transform: rotate(-1.2deg); }
+    .note:nth-child(2) { background: #fde2e4; transform: rotate(1.1deg); }
+    .note:nth-child(3) { background: #dff1ff; transform: rotate(-0.8deg); }
+
+    .note:hover {
+      transform: scale(1.03) rotate(0deg);
+      box-shadow: 0 8px 16px rgba(60, 52, 47, 0.08);
+    }
+
+    .note-front {
+      font-family: 'Gaegu', cursive;
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .note-tap {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .note-back {
+      display: none;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .note.open .note-front,
+    .note.open .note-tap {
+      display: none;
+    }
+
+    .note.open .note-back {
+      display: block;
+    }
+
+    /* Compliment jar */
+    .jar-box {
+      text-align: center;
+      padding: 18px;
+      background: #fff9ef;
+      border: 1.5px dashed #e2d2bf;
+      border-radius: 16px;
+    }
+
+    .jar-paper {
+      min-height: 76px;
+      margin: 16px auto 0;
+      max-width: 480px;
+      padding: 14px 18px;
+      background: #ffffff;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Gaegu', cursive;
+      font-size: 1.42rem;
+      line-height: 1.35;
+      color: var(--ink);
+      box-shadow: 0 4px 10px rgba(60, 52, 47, 0.05);
+      transition: transform 0.2s ease;
+    }
+
+    /* Checklist */
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      background: #faf5ec;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+      font-size: 0.95rem;
+    }
+
+    .check-item:hover {
+      background: #f5ede0;
+    }
+
+    .check-box {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    .check-item.done {
+      background: #eef7ea;
+      border-color: #b7d7ad;
+      color: #5b6e56;
+      text-decoration: line-through;
+    }
+
+    .check-item.done .check-box {
+      background: var(--sage);
+    }
+
+    .done-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: #fff3b0;
+      border: 1.5px dashed #d8be63;
+      text-align: center;
+      font-family: 'Gaegu', cursive;
+      font-size: 1.38rem;
+      font-weight: 700;
+    }
+
+    .done-banner.show {
+      display: block;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 10px;
+      font-family: 'Gaegu', cursive;
+      font-size: 1.2rem;
+    }
+
+    /* Floating hearts / bubbles */
+    .floater {
+      position: fixed;
+      pointer-events: none;
+      font-size: 1.5rem;
+      z-index: 9999;
+      animation: popFloat 1.15s ease-out forwards;
+    }
+
+    @keyframes popFloat {
+      0% { transform: translate(-50%, -50%) scale(0.6); opacity: 1; }
+      100% { transform: translate(-50%, -140px) scale(1.25); opacity: 0; }
+    }
+
+    .confetti {
+      position: fixed;
+      top: -12px;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 9999;
+      animation: fall 2.2s linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(540deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .card {
+        padding: 24px 18px;
+      }
+      .hero {
+        padding: 32px 16px 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero Card -->
+    <section class="card hero">
+      <div class="tape pink"></div>
+      <div class="pill">khusus buat sayang yang baru kelar kerja 🫧</div>
+      <h1>makasih udah bertahan hari ini yaa</h1>
+      <p class="sub">
+        tau kok hari ini pasti capek banget. udah gak usah mikirin kerjaan dulu,
+        sekarang waktunya tarik napas pelan, rebahan, dan dibaikin.
+      </p>
+
+      <!-- Chubby Pastel Fish SVG -->
+      <div class="fish-stage" id="fishStage" title="klik aku dong">
+        <svg class="fish-svg" viewBox="0 0 260 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Bubbles -->
+          <circle class="bubble b1" cx="206" cy="70" r="5" fill="#cce5f6" stroke="#8fb8d6" stroke-width="1.5"/>
+          <circle class="bubble b2" cx="218" cy="54" r="3.5" fill="#e6f3fc" stroke="#8fb8d6" stroke-width="1.2"/>
+          <circle class="bubble b3" cx="195" cy="48" r="6" fill="#cce5f6" stroke="#8fb8d6" stroke-width="1.5"/>
+
+          <!-- Tail -->
+          <g class="tail">
+            <path d="M68 98 C45 72, 22 72, 24 98 C22 124, 45 124, 68 98 Z" fill="#ffb3c1" stroke="#3c342f" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M52 98 C42 90, 35 88, 30 90" stroke="#e57a8a" stroke-width="2" stroke-linecap="round"/>
+            <path d="M52 98 C42 106, 35 108, 30 106" stroke="#e57a8a" stroke-width="2" stroke-linecap="round"/>
+          </g>
+
+          <!-- Top fin -->
+          <path d="M108 58 C120 35, 148 36, 154 60" fill="#ffd6a5" stroke="#3c342f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Bottom tiny fin -->
+          <path d="M118 138 C124 152, 138 152, 142 138" fill="#ffd6a5" stroke="#3c342f" stroke-width="2.5" stroke-linecap="round"/>
+
+          <!-- Chubby fish body -->
+          <ellipse cx="132" cy="98" rx="68" ry="44" fill="#ffe5ec" stroke="#3c342f" stroke-width="3.2"/>
+
+          <!-- Belly highlight -->
+          <path d="M84 114 C108 135, 156 135, 178 112" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.65"/>
+
+          <!-- Stripes -->
+          <path d="M112 58 C108 72, 108 82, 114 94" stroke="#ffc2d1" stroke-width="7" stroke-linecap="round"/>
+          <path d="M132 55 C128 69, 128 79, 134 90" stroke="#ffc2d1" stroke-width="6" stroke-linecap="round"/>
+
+          <!-- Blush -->
+          <ellipse cx="164" cy="103" rx="9" ry="5.5" fill="#ff9ebb" opacity="0.7"/>
+
+          <!-- Eye -->
+          <circle cx="168" cy="88" r="5.5" fill="#3c342f"/>
+          <circle cx="170" cy="86" r="2" fill="#ffffff"/>
+
+          <!-- Happy smile -->
+          <path d="M180 100 C186 105, 193 102, 195 97" stroke="#3c342f" stroke-width="2.8" stroke-linecap="round"/>
+
+          <!-- Little side fin holding teacup -->
+          <g class="fin-side">
+            <path d="M126 108 C112 108, 108 124, 124 126 C134 126, 138 116, 132 110" fill="#ffd6a5" stroke="#3c342f" stroke-width="2.6" stroke-linejoin="round"/>
+          </g>
+
+          <!-- Warm teacup floating right in front -->
+          <g transform="translate(186, 118)">
+            <!-- Steam -->
+            <path class="steam s1" d="M12 -4 C8 -10, 15 -14, 12 -20" stroke="#b6a79b" stroke-width="2" stroke-linecap="round"/>
+            <path class="steam s2" d="M22 -4 C18 -10, 25 -14, 22 -20" stroke="#b6a79b" stroke-width="2" stroke-linecap="round"/>
+            <!-- Cup handle -->
+            <path d="M31 8 C39 8, 39 20, 31 20" stroke="#3c342f" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+            <!-- Cup body -->
+            <path d="M4 4 H31 V19 C31 26, 25 30, 17.5 30 C10 30, 4 26, 4 19 Z" fill="#fff3b0" stroke="#3c342f" stroke-width="2.6" stroke-linejoin="round"/>
+            <!-- Heart on cup -->
+            <path d="M17.5 14 C16 11.5, 12.5 12, 12.5 15 C12.5 18, 17.5 21, 17.5 21 C17.5 21, 22.5 18, 22.5 15 C22.5 12, 19 11.5, 17.5 14 Z" fill="#e57a8a"/>
+          </g>
+        </svg>
+      </div>
+      <div class="fish-hint">(coba pencet ikannya deh 🫧)</div>
+
+      <div class="hug-bar">
+        <button class="btn" id="hugBtn">peluk dulu sini 🤍</button>
+        <div class="hug-count" id="hugCount">peluk virtual terkirim: 0x</div>
+        <div class="hug-msg" id="hugMsg"></div>
+      </div>
+    </section>
+
+    <!-- Sticky Notes Section -->
+    <section class="card">
+      <div class="tape sky"></div>
+      <h2 class="section-title">catatan kecil buat kamu 💌</h2>
+      <p class="section-sub">klik satu-satu kalau lagi pengen baca sesuatu yang adem.</p>
+      <div class="notes-grid">
+        <div class="note" onclick="toggleNote(this)">
+          <div>
+            <div class="note-front">buat yang tadi pusing</div>
+            <div class="note-back">hari ini gak harus sempurna kok. yang penting kamu udah selesaiin bagianmu dan pulang dengan selamat. itu aja udah keren banget.</div>
+          </div>
+          <div class="note-tap">ketuk buat buka →</div>
+        </div>
+        <div class="note" onclick="toggleNote(this)">
+          <div>
+            <div class="note-front">tentang capeknya kamu</div>
+            <div class="note-back">gak apa-apa banget kalau sekarang rasanya pengen diem atau ngeluh. sini cerita aja, gak usah sok kuat terus di depan aku.</div>
+          </div>
+          <div class="note-tap">ketuk buat buka →</div>
+        </div>
+        <div class="note" onclick="toggleNote(this)">
+          <div>
+            <div class="note-front">pengingat kecil</div>
+            <div class="note-back">jangan lupa makan yang enak malam ini. kamu berhak banget dapet hal-hal manis setelah seharian kerja keras.</div>
+          </div>
+          <div class="note-tap">ketuk buat buka →</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Jar of Compliments -->
+    <section class="card">
+      <div class="tape"></div>
+      <h2 class="section-title">toples pujian dadakan 🫙</h2>
+      <p class="section-sub">ambil satu kapan pun kamu lagi butuh sedikit senyum.</p>
+      <div class="jar-box">
+        <button class="btn sky" id="jarBtn">ambil satu kertas ✨</button>
+        <div class="jar-paper" id="jarPaper">pencet tombolnya buat ngambil pesan kecil...</div>
+      </div>
+    </section>
+
+    <!-- Rest Checklist -->
+    <section class="card">
+      <div class="tape sage"></div>
+      <h2 class="section-title">misi istirahat malam ini ☁️</h2>
+      <p class="section-sub">gak usah buru-buru, dicentang pelan-pelan aja ya.</p>
+      <ul class="checklist" id="checklist">
+        <li class="check-item" onclick="toggleCheck(this)">
+          <span class="check-box"></span>
+          <span>minum air putih segelas biar seger lagi</span>
+        </li>
+        <li class="check-item" onclick="toggleCheck(this)">
+          <span class="check-box"></span>
+          <span>mandi air hangat atau cuci muka biar capeknya luntur</span>
+        </li>
+        <li class="check-item" onclick="toggleCheck(this)">
+          <span class="check-box"></span>
+          <span>makan malam yang kamu suka (gak boleh skip!)</span>
+        </li>
+        <li class="check-item" onclick="toggleCheck(this)">
+          <span class="check-box"></span>
+          <span>rebahan nyaman &amp; tidur cukup malam ini</span>
+        </li>
+      </ul>
+      <div class="done-banner" id="doneBanner">
+        yeayy udah semua! selamat istirahat ya sayang, besok kita jalanin pelan-pelan lagi 🫧🤍
+      </div>
+    </section>
+
+    <div class="footer">
+      dibikin khusus buat kamu, yang paling aku sayang 🐟
+    </div>
+  </div>
+
+  <script>
+    var hugCount = 0;
+    var lastComplimentIdx = -1;
+
+    var hugMessages = [
+      'sini peluk yang lama dulu...',
+      'udah aman sekarang, istirahat yaa',
+      'kamu keren banget hari ini, seriusan',
+      'capeknya ditaruh dulu ya, bentar aja',
+      'kalau aku di situ pasti udah tak puk-puk'
+    ];
+
+    var compliments = [
+      'kamu itu tipe orang yang selalu berusaha maksimal, aku bangga banget sama kamu.',
+      'senyum kamu tuh beneran bisa bikin hari jelek ikut mendingan.',
+      'gak usah ragu sama diri sendiri, kamu udah hebat banget sampai sejauh ini.',
+      'suara kamu kalau lagi cerita tuh selalu jadi favorit aku.',
+      'kamu pantes banget dapet istirahat yang tenang dan mimpi yang bagus malam ini.',
+      'makasih ya udah jadi orang yang baik dan sabar terus, meski kadang dunia lagi ribet.',
+      'kalau hari ini rasanya berat, inget ya kamu gak harus ngelewatin semuanya sendirian.'
+    ];
+
+    function playChime() {
+      var AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) {
+        return;
+      }
+      try {
+        var ctx = new AudioCtx();
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(783.99, ctx.currentTime + 0.14);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.28);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.29);
+      } catch (err) {
+        // Ignore audio errors on restricted browsers
+      }
+    }
+
+    function spawnFloaters(x, y, symbols) {
+      for (var i = 0; i < 6; i++) {
+        var el = document.createElement('span');
+        el.className = 'floater';
+        el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        var offsetX = (Math.random() - 0.5) * 90;
+        var offsetY = (Math.random() - 0.5) * 40;
+        el.style.left = (x + offsetX) + 'px';
+        el.style.top = (y + offsetY) + 'px';
+        document.body.appendChild(el);
+        (function(node) {
+          setTimeout(function() {
+            if (node.parentNode) {
+              node.parentNode.removeChild(node);
+            }
+          }, 1200);
+        })(el);
+      }
+    }
+
+    function spawnConfetti() {
+      var colors = ['#ffcdb2', '#f7cad0', '#cdeac0', '#cce5f6', '#fff3b0'];
+      for (var i = 0; i < 36; i++) {
+        var c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = (Math.random() * 100) + 'vw';
+        c.style.background = colors[i % colors.length];
+        c.style.animationDuration = (1.6 + Math.random() * 1.4) + 's';
+        document.body.appendChild(c);
+        (function(node) {
+          setTimeout(function() {
+            if (node.parentNode) {
+              node.parentNode.removeChild(node);
+            }
+          }, 3200);
+        })(c);
+      }
+    }
+
+    var hugBtn = document.getElementById('hugBtn');
+    var hugCountEl = document.getElementById('hugCount');
+    var hugMsgEl = document.getElementById('hugMsg');
+
+    if (hugBtn) {
+      hugBtn.addEventListener('click', function(e) {
+        hugCount += 1;
+        if (hugCountEl) {
+          hugCountEl.textContent = 'peluk virtual terkirim: ' + hugCount + 'x';
+        }
+        if (hugMsgEl) {
+          var msg = hugMessages[(hugCount - 1) % hugMessages.length];
+          hugMsgEl.textContent = msg;
+        }
+        playChime();
+        var rect = hugBtn.getBoundingClientRect();
+        spawnFloaters(rect.left + rect.width / 2, rect.top, ['🤍', '🫧', '✨', '🐟']);
+      });
+    }
+
+    var fishStage = document.getElementById('fishStage');
+    if (fishStage) {
+      fishStage.addEventListener('click', function(e) {
+        playChime();
+        var rect = fishStage.getBoundingClientRect();
+        spawnFloaters(rect.left + rect.width / 2, rect.top + 40, ['🫧', '🐟', '💛', '🍵']);
+      });
+    }
+
+    function toggleNote(el) {
+      if (el.classList.contains('open')) {
+        el.classList.remove('open');
+      } else {
+        el.classList.add('open');
+      }
+    }
+
+    var jarBtn = document.getElementById('jarBtn');
+    var jarPaper = document.getElementById('jarPaper');
+
+    if (jarBtn && jarPaper) {
+      jarBtn.addEventListener('click', function() {
+        var idx = Math.floor(Math.random() * compliments.length);
+        if (idx === lastComplimentIdx && compliments.length > 1) {
+          idx = (idx + 1) % compliments.length;
+        }
+        lastComplimentIdx = idx;
+        jarPaper.textContent = compliments[idx];
+        jarPaper.style.transform = 'scale(0.96)';
+        setTimeout(function() {
+          jarPaper.style.transform = 'scale(1)';
+        }, 120);
+        playChime();
+      });
+    }
+
+    function toggleCheck(el) {
+      var box = el.querySelector('.check-box');
+      if (el.classList.contains('done')) {
+        el.classList.remove('done');
+        if (box) {
+          box.textContent = '';
+        }
+      } else {
+        el.classList.add('done');
+        if (box) {
+          box.textContent = '✓';
+        }
+      }
+
+      var items = document.querySelectorAll('.check-item');
+      var allDone = true;
+      for (var i = 0; i < items.length; i++) {
+        if (!items[i].classList.contains('done')) {
+          allDone = false;
+          break;
+        }
+      }
+
+      var banner = document.getElementById('doneBanner');
+      if (banner) {
+        if (allDone) {
+          banner.classList.add('show');
+          spawnConfetti();
+          playChime();
+        } else {
+          banner.classList.remove('show');
+        }
+      }
+    }
+  </script>
+</body>
+</html>
